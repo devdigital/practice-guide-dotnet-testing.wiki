@@ -31,3 +31,26 @@ The fastest way to get started with unit testing with a new unit test project is
 ### Put Your Tests in a Tests folder
 
 TODO
+
+### Use Fact for Tests with No Parameters
+
+TODO
+
+### Use Theory for Tests with Simple Parameters
+
+TODO
+
+### Use Theory, AutoData for Tests with Parameters Created By AutoFixture
+
+
+### Use Theory, AutoData for Tests with Mock Parameters
+
+```csharp
+[Theory, AutoData]
+public void Test(Mock<IMyInterface> param)
+{
+   ...
+}
+```
+
+TODO
