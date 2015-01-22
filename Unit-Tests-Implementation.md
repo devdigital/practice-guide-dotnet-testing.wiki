@@ -14,7 +14,12 @@ Unit test projects are also likely to have different dependencies to integration
 
 ### Install the AutoFixture.Xunit and AutoFixture.AutoMoq NuGet Packages
 
+The fastest way to get started with unit testing with a new unit test project is to install just two NuGet packages - `AutoFixture.Xunit` and `AutoFixture.AutoMoq`. Installing these two packages also installs all of the required and recommended test and isolation frameworks.
+
     Note that the AutoFixture.Xunit NuGet package also installs xunit and xunit extensions a (recommended) test framework
+
+Xunit is the recommended test framework because of its extensibility and compatibility with AutoFixture.
 
     Note that the AutoFixture.AutoMoq package also installs Moq as a (recommended) isolation framework
 
+Moq is the recommended isolation framework because of its fluent interface and compatibility with AutoFixture.
