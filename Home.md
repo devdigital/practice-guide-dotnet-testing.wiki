@@ -1,1 +1,1 @@
-Welcome to the practice-guide-dotnet-testing wiki!
+Welcome to the .NET Testing Practice Guide wiki!
