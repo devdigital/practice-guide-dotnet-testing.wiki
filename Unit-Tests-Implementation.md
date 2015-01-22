@@ -25,3 +25,5 @@ The fastest way to get started with unit testing with a new unit test project is
     Moq as a (recommended) isolation framework
 
 [Moq](https://github.com/Moq/moq4) is the recommended isolation framework because of its fluent interface and compatibility with AutoFixture.
+
+### Put Your Tests in a Tests folder
