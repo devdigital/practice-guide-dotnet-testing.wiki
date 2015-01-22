@@ -62,6 +62,39 @@ public void Test(Mock<IMyInterface> param)
 }
 ```
 
+### Simplify Injecting Mock Parameters with a Custom AutoDataMoq Attribute
+
+The above test can be simplified by creating a custom `AutoDataMoq` attribute that uses the AutoFixture `AutoMoqCustomization`. This fixture customization is described as performing the following:
+
+     If a type falls through the normal engine without being handled, the auto-mocking 
+     extension will check whether it is a request for an interface or abstract class. 
+     If this is so, it will relay the request to a request for a Mock of the same type.
+
+The attribute does not come as part of the `AutoFixture.AutoMoq` NuGet package, so it does need implementing for each new product:
+
+```csharp
+public class AutoMoqDataAttribute : AutoDataAttribute
+{
+    public AutoMoqDataAttribute()
+        : base(new Fixture()
+            .Customize(new AutoMoqCustomization()))
+    {
+    }
+}
+```
+
+This means that the above unit test can be simplified to:
+
+```csharp
+[Theory, AutoMoqData]
+public void Test(IMyInterface param)
+{
+   // param here will be a Moq proxy
+}
+```
+
+* http://blog.ploeh.dk/2010/10/08/AutoDataTheorieswithAutoFixture/
+
 TODO
 
 ### Use Theory, InlineAutoData to Have AutoFixture Generate Values for Unspecified Parameters
