@@ -36,9 +36,17 @@ TODO
 
 TODO
 
-### Use Theory for Tests with Simple Parameters
+### Use Theory and InlineData for Simple Parameterised Tests
 
-TODO
+```csharp
+[Theory]
+[InlineData(4)]
+[InlineData(5)]
+public void Test(int i)
+{
+    Assert.Equal(4, i);
+}
+```
 
 ### Use Theory, AutoData for Tests with Parameters Created By AutoFixture
 
