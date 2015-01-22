@@ -14,4 +14,7 @@ Unit test projects are also likely to have different dependencies to integration
 
 ### Install the AutoFixture.Xunit and AutoFixture.AutoMoq NuGet Packages
 
+    Note that the AutoFixture.Xunit NuGet package also installs xunit and xunit extensions a (recommended) test framework
+
+    Note that the AutoFixture.AutoMoq package also installs Moq as a (recommended) isolation framework
 
