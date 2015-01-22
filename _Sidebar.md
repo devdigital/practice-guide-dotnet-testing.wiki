@@ -6,7 +6,7 @@
     * [Integration Tests][integration-tests]
     * [Acceptance Tests][acceptance-tests]
 * Implementation
-    * Unit Tests
+    * [Unit Tests][unit-tests-implementation]
     * Integration Tests
     * Acceptance Tests
 
@@ -17,3 +17,5 @@
 [unit-tests]: /devdigital/practice-guide-dotnet-testing/wiki/Unit-Tests
 [integration-tests]: /devdigital/practice-guide-dotnet-testing/wiki/Integration-Tests
 [acceptance-tests]: /devdigital/practice-guide-dotnet-testing/wiki/Acceptance-Tests
+
+[unit-tests-implementation]: /devdigital/practice-guide-dotnet-testing/wiki/Unit-Tests-Implementation
