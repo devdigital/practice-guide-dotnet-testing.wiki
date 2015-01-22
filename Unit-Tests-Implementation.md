@@ -18,8 +18,8 @@ The fastest way to get started with unit testing with a new unit test project is
 
     Note that the AutoFixture.Xunit NuGet package also installs xunit and xunit extensions a (recommended) test framework
 
-Xunit is the recommended test framework because of its extensibility and compatibility with AutoFixture.
+[xUnit.net](https://github.com/xunit/xunit) is the recommended test framework because of its extensibility and compatibility with AutoFixture.
 
     Note that the AutoFixture.AutoMoq package also installs Moq as a (recommended) isolation framework
 
-Moq is the recommended isolation framework because of its fluent interface and compatibility with AutoFixture.
+[Moq](https://github.com/Moq/moq4) is the recommended isolation framework because of its fluent interface and compatibility with AutoFixture.
