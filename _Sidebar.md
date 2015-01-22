@@ -1,10 +1,14 @@
 # Menu
 * [Home][home]
-* [Principals][principals]
-* Implementation
+* Concepts
+    * [Principals][principals]
     * [Unit Tests][unit-tests]
     * [Integration Tests][integration-tests]
     * [Acceptance Tests][acceptance-tests]
+* Implementation
+    * Unit Tests
+    * Integration Tests
+    * Acceptance Tests
 
 [home]: /devdigital/practice-guide-dotnet-testing/wiki
 
