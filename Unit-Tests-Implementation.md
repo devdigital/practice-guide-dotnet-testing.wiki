@@ -42,6 +42,7 @@ TODO
 
 ### Use Theory, AutoData for Tests with Parameters Created By AutoFixture
 
+    Note that the AutoData attribute is in the Ploeh.AutoFixture.Xunit namespace
 
 ### Use Theory, AutoData for Tests with Mock Parameters
 
