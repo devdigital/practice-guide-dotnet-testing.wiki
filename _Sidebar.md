@@ -1,5 +1,15 @@
-Principals
-Implementation
-  Unit Tests
-  Integration Tests
-  Acceptance Tests
+# Menu
+* [Home][home]
+* [Principals][principals]
+* Implementation
+    * [Unit Tests][unit-tests]
+    * [Integration Tests][integration-tests]
+    * [Acceptance Tests][acceptance-tests]
+
+[home]: /devdigital/practice-guide-dotnet-testing/wiki
+
+[principals]: /devdigital/practice-guide-dotnet-testing/wiki/Principals
+
+[unit-tests]: /devdigital/practice-guide-dotnet-testing/wiki/Unit-Tests
+[integration-tests]: /devdigital/practice-guide-dotnet-testing/wiki/Integration-Tests
+[acceptance-tests]: /devdigital/practice-guide-dotnet-testing/wiki/Acceptance-Tests
