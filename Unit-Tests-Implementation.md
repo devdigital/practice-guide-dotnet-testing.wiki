@@ -83,6 +83,8 @@ public class AutoMoqDataAttribute : AutoDataAttribute
 }
 ```
 
+> Note that `AutoMoqCustomization` is defined in the `Ploeh.AutoFixture.AutoMoq` namespace
+
 This means that the above unit test can be simplified to:
 
 ```csharp
