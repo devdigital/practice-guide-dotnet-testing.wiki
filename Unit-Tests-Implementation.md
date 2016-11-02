@@ -14,12 +14,12 @@ Unit test projects are also likely to have different dependencies to integration
 
 TODO
 
-### Install the AutoFixture.Xunit and AutoFixture.AutoMoq NuGet Packages
+### Install the AutoFixture.Xunit2, AutoFixture.AutoMoq, and xunit.assert NuGet Packages
 
-The fastest way to get started with unit testing with a new unit test project is to install just two NuGet packages - `AutoFixture.Xunit` and `AutoFixture.AutoMoq`. Installing these two packages also installs all of the required and recommended test and isolation frameworks.
+The fastest way to get started with unit testing with a new test project is to install just three NuGet packages - `AutoFixture.Xunit2`, `AutoFixture.AutoMoq`, and `xunit.assert`. Installing these three packages also installs all of the required and recommended test and isolation frameworks (XUnit.net 2, Moq, AutoFixture).
 
-    Note that the AutoFixture.Xunit NuGet package also installs 
-    xunit and xunit extensions as a (recommended) test framework
+    Note that the AutoFixture.Xunit2 NuGet package also installs 
+    xUnit.net 2 as a (recommended) test framework
 
 [xUnit.net](https://github.com/xunit/xunit) is the recommended test framework because of its extensibility and compatibility with AutoFixture.
 
@@ -34,7 +34,13 @@ TODO
 
 ### Use Fact for Tests with No Parameters
 
-TODO
+```csharp
+[Fact]
+public void Test()
+{
+  ...
+}
+```
 
 ### Use Theory and InlineData for Simple Parameterised Tests
 
@@ -50,7 +56,7 @@ public void Test(int i)
 
 ### Use Theory, AutoData for Tests with Parameters Created By AutoFixture
 
-    Note that the AutoData attribute is in the Ploeh.AutoFixture.Xunit namespace
+    Note that the `AutoData` attribute is in the `Ploeh.AutoFixture.Xunit` namespace
 
 ### Use Theory, AutoData for Tests with Mock Parameters
 
@@ -68,7 +74,7 @@ The above test can be simplified by creating a custom `AutoDataMoq` attribute th
 
      If a type falls through the normal engine without being handled, the auto-mocking 
      extension will check whether it is a request for an interface or abstract class. 
-     If this is so, it will relay the request to a request for a Mock of the same type.
+     If this is so, it will relay the request to a request for a `Mock` of the same type.
 
 The attribute does not come as part of the `AutoFixture.AutoMoq` NuGet package, so it does need implementing for each new product:
 
@@ -97,8 +103,6 @@ public void Test(IMyInterface param)
 
 * http://blog.ploeh.dk/2010/10/08/AutoDataTheorieswithAutoFixture/
 
-TODO
-
 ### Use Theory, InlineAutoData to Have AutoFixture Generate Values for Unspecified Parameters
 
 ```csharp
@@ -114,5 +118,3 @@ public void Test(int x, int y, int z)
 
     Note that the order of test parameters is important here, there is no way of not 
     specifying early parameters whilst specifying the values of later parameters.
-
-TODO
