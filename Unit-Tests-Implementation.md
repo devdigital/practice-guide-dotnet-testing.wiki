@@ -118,3 +118,93 @@ public void Test(int x, int y, int z)
 
     Note that the order of test parameters is important here, there is no way of not 
     specifying early parameters whilst specifying the values of later parameters.
+
+### Use a custom attribute to inject known instances
+
+If you wish to share a known instance of a type across many test methods, one option is to inject a factory into your test method:
+
+```csharp
+public void Foo(MyTypeFactory myTypeFactory)
+{
+  var sut = myTypeFactory.Create();
+  ...
+}
+```
+
+However, you may prefer to inject the type directly into your test method, rather than explicitly invoking the factory. You may also need to access other (frozen) types  
+
+To allow for this, you can create a custom attribute and a factory base type:
+
+```csharp
+[AttributeUsage(AttributeTargets.Parameter, AllowMultiple = true)]
+public class CustomizeWithAttribute : CustomizeAttribute
+{
+    private readonly Type type;
+
+    public CustomizeWithAttribute(Type type)
+    {
+        if (type == null)
+        {
+            throw new ArgumentNullException(nameof(type));
+        }
+
+        if (!typeof(ICustomization).IsAssignableFrom(type))
+        {
+            throw new InvalidOperationException($"Type must implement {typeof(ICustomization).Name}");
+        }
+
+        this.type = type;
+    }
+
+    public override ICustomization GetCustomization(ParameterInfo parameter)
+    {
+        return Activator.CreateInstance(this.type) as ICustomization;            
+    }
+}
+
+public abstract class InstanceFactory<T> : ICustomization
+{
+    private IFixture fixture;
+
+    public void Customize(IFixture fixture)
+    {
+        if (fixture == null)
+        {
+            throw new ArgumentNullException(nameof(fixture));
+        }
+
+        this.fixture = fixture;
+        this.fixture.Register(this.CreateInstance);
+    }
+
+    public abstract T CreateInstance();
+
+    protected TType CreateType<TType>()
+    {
+        return this.fixture.Create<TType>();
+    }
+}
+```
+
+With these in place, you can create a factory for your type:
+
+```
+internal class MyTypeFactory : InstanceFactory<MyType>
+{
+    public override MyType CreateInstance()
+    {
+        return new MyType(...);
+    }
+}
+```
+
+And you can use your factory with the `CustomizeWithAttribute` in your test method:
+
+```csharp
+[Theory] 
+[AutoData]       
+public void Foo([CustomizeWith(typeof(MyTypeFactory))]MyType myType)
+{
+   ...
+}
+```
