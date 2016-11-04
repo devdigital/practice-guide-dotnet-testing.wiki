@@ -124,7 +124,7 @@ public void Test(int x, int y, int z)
 If you wish to share a known instance of a type across many test methods, one option is to inject a factory into your test method:
 
 ```csharp
-public void Foo(MyTypeFactory myTypeFactory)
+public void Test(MyTypeFactory myTypeFactory)
 {
   var sut = myTypeFactory.Create();
   ...
@@ -203,8 +203,31 @@ And you can use your factory with the `CustomizeWithAttribute` in your test meth
 ```csharp
 [Theory] 
 [AutoData]       
-public void Foo([CustomizeWith(typeof(MyTypeFactory))]MyType myType)
+public void Test([CustomizeWith(typeof(MyTypeFactory))]MyType myType)
 {
    ...
+}
+```
+
+If you need to access instances of other types injected into your test method from your factory, then you can use the provided `CreateType<TType>` method:
+
+```csharp
+internal class MyTypeFactory : InstanceFactory<MyType>
+{
+    public override MyType CreateInstance()
+    {
+        return new MyType(this.CreateType<MyOtherType>());
+    }
+}
+```
+
+And your test becomes:
+
+```csharp
+[Theory] 
+[AutoData]       
+public void Test([Frozen]MyOtherType myOtherType, [CustomizeWith(typeof(MyTypeFactory))]MyType myType)
+{
+   // myType will be constructed with myOtherType instance
 }
 ```
