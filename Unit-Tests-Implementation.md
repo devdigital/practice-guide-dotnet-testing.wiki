@@ -231,3 +231,25 @@ public void Test([Frozen]MyOtherType myOtherType, [CustomizeWith(typeof(MyTypeFa
    // myType will be constructed with myOtherType instance
 }
 ```
+
+You can simplify your test method even further by creating your own derived attribute for your specific injected type:
+
+```csharp
+public class MyTypeFactoryAttribute : CustomizeWithAttribute
+{
+    public MyTypeFactoryAttribute() : base(typeof(MyTypeFactory))
+    {
+    }
+}
+```
+
+And your test becomes:
+
+```csharp
+[Theory] 
+[AutoData]       
+public void Test([Frozen]MyOtherType myOtherType, [MyTypeFactory]MyType myType)
+{
+   // myType will be constructed with myOtherType instance
+}
+```
